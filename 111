@@ -1,0 +1,878 @@
+# Вот твой готовый лендинг! 🎉
+
+Держи полноценный HTML с CSS — копируй и используй! 😎
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кухни на заказ | Мебельная мастерская</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            color: #333;
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #8B4513;
+        }
+
+        .logo span {
+            color: #D2691E;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul a:hover {
+            color: #8B4513;
+        }
+
+        .nav-btn {
+            background: #8B4513;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: background 0.3s !important;
+        }
+
+        .nav-btn:hover {
+            background: #D2691E !important;
+            color: white !important;
+        }
+
+        /* ===== HERO СЕКЦИЯ ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a0a00 0%, #3d1a00 50%, #6b2d00 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600') center/cover;
+            opacity: 0.2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(210, 105, 30, 0.3);
+            border: 1px solid #D2691E;
+            color: #FFD700;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: #D2691E;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            padding: 16px 36px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 20px rgba(139, 69, 19, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(139, 69, 19, 0.7);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 16px 36px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #D2691E;
+        }
+
+        .stat-text {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 5px;
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a0a00;
+        }
+
+        .section-title span {
+            color: #8B4513;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 18px;
+            margin-bottom: 60px;
+        }
+
+        /* ===== ПРЕИМУЩЕСТВА ===== */
+        .advantages {
+            background: #fdf6f0;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .advantage-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-bottom-color: #8B4513;
+        }
+
+        .advantage-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .advantage-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #1a0a00;
+        }
+
+        .advantage-card p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        /* ===== КАК МЫ РАБОТАЕМ ===== */
+        .process {
+            background: white;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            position: relative;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a0a00;
+        }
+
+        .step p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* ===== ПОРТФОЛИО ===== */
+        .portfolio {
+            background: #fdf6f0;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            height: 280px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(26,10,0,0.85));
+            padding: 30px 20px 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-overlay h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-overlay p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* ===== МАТЕРИАЛЫ ===== */
+        .materials {
+            background: white;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .material-card {
+            border: 2px solid #f0e0d0;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .material-card:hover {
+            border-color: #8B4513;
+            background: #fdf6f0;
+        }
+
+        .material-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .material-card h3 {
+            font-size: 16px;
+            color: #1a0a00;
+            margin-bottom: 8px;
+        }
+
+        .material-card p {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* ===== ОТЗЫВЫ ===== */
+        .reviews {
+            background: #fdf6f0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 80px;
+            color: #f0e0d0;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: #1a0a00;
+        }
+
+        .reviewer-city {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* ===== ФОРМА ЗАЯВКИ ===== */
+        .contact {
+            background: linear-gradient(135deg, #1a0a00, #3d1a00);
+            color: white;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #D2691E;
+        }
+
+        .contact-info p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .contact-detail-icon {
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+            background: rgba(139, 69, 19, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #D2691E;
+        }
+
+        .form-group select option {
+            background: #3d1a00;
+            color: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.5);
+        }
+
+        /* ===== ФУТЕР ===== */
+        footer {
+            background: #0d0500;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer a {
+            color: #D2691E;
+            text-decoration: none;
+        }
+
+        /* ===== WHATSAPP КНОПКА ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 999;
+            transition: transform 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* ===== УСПЕХ СООБЩЕНИЕ ===== */
+        .success-msg {
+            display: none;
+            background: rgba(37, 211, 102, 0.2);
+            border: 1px solid #25D366;
+            color: #25D366;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .hero-stats { gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav>
+    <div class="logo">Кухни<span>Мастер</span></div>
+    <ul>
+        <li><a href="#advantages">Преимущества</a></li>
+        <li><a href="#portfolio">Портфолио</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contact" class="nav-btn">Заказать</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">⭐ Более 500 довольных клиентов</div>
+        <h1>Кухня вашей <span>мечты</span> под ваш размер</h1>
+        <p>Изготавливаем кухни на заказ с точными замерами, качественными материалами и монтажом под ключ</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn-primary">🎁 Получить бесплатный расчёт</a>
+            <a href="#portfolio" class="btn-secondary">Смотреть работы</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">500+</div>
+                <div class="stat-text">Кухонь установлено</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">7 лет</div>
+                <div class="stat-text">На рынке</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">14 дней</div>
+                <div class="stat-text">Средний срок</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5 лет</div>
+                <div class="stat-text">Гарантия</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА -->
+<section class="advantages" id="advantages">
+    <div class="container">
+        <h2 class="section-title">Почему выбирают <span>нас?</span></h2>
+        <p class="section-subtitle">Мы делаем кухни так, как будто делаем для себя</p>
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <span class="advantage-icon">📐</span>
+                <h3>Точный замер</h3>
+                <p>Замер бесплатно — приедем, всё измерим и предложим оптимальное решение для вашего пространства</p>
+            </div>
+            <div class="advantage-card">
+                <span class="advantage-icon">🎨</span>
+                <h3>3D-проект в подарок</h3>
+                <p>Создадим 3D-визуализацию вашей будущей кухни, чтобы вы увидели результат до начала работ</p>
+            </div>
+            <div class="advantage-card">
+                <span class="advantage-icon">🏭</span>
+                <h3>Своё производство</h3>
+                <p>Изготавливаем сами — никаких посредников. Контроль качества на каждом этапе</p>
+            </div>
+            <div class="advantage-card">
+                <span class="advantage-icon">⚡</span>
+                <h3>Срок от 14 дней</h3>
+                <p>Работаем быстро без потери качества. Соблюдаем сроки — это наш принцип</p>
+            </div>
+            <div class="advantage-card">
+                <span class="advantage-icon">🛡️</span>
+                <h3>Гарантия 5 лет</h3>
+                <p>Даём гарантию на все изделия и монтаж. Устраним любую проблему бесплатно</p>
+            </div>
+            <div class="advantage-card">
+                <span class="advantage-icon">💳</span>
+                <h3>Рассрочка 0%</h3>
+                <p>Оформим рассрочку без переплат. Начните пользоваться кухней уже сейчас!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- КАК МЫ РАБОТАЕМ -->
+<section class="process" id="process">
+    <div class="container">
+        <h2 class="section-title">Как мы <span>работаем?</span></h2>
+        <p class="section-subtitle">Всего 4 шага от заявки до готовой кухни</p>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Замер</h3>
+                <p>Выезжаем на объект, делаем точные замеры помещения бесплатно</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Дизайн-проект</h3>
+                <p>Создаём 3D-проект и согласовываем все детали с вами</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Производство</h3>
+                <p>Изготавливаем мебель на нашем производстве из качественных материалов</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Монтаж</h3>
+                <p>Профессиональная установка под ключ. Уберём за собой весь мусор!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПОРТФОЛИО -->
+<section class="portfolio" id="portfolio">
+    <div class="container">
+        <h2 class="section-title">Наши <span>работы</span></h2>
+        <p class="section-subtitle">Каждая кухня — это индивидуальный проект с душой</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600" alt="Кухня 1">
+                <div class="portfolio-overlay">
+                    <h3>Современная кухня</h3>
+                    <p>МДФ • Белый матовый • 14 дней</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600" alt="Кухня 2">
+                <div class="portfolio-overlay">
+                    <h3>Классическая кухня</h3>
+                    <p>Массив дуба • Бежевый • 21 день</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=600" alt="Кухня 3">
+                <div class="portfolio-overlay">
+                    <h3>Угловая кухня</h3>
+                    <p>ЛДСП • Серый/дерево • 16 дней</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600" alt="Кухня 4">
+                <div class="portfolio-overlay">
+                    <h3>Минималистичная</h3>
+                    <p>МДФ глянец • Чёрный • 18 дней</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600" alt="Кухня 5">
+                <div class="portfolio-overlay">
+                    <h3>Кухня-студия</h3>
+                    <p>Комби материалов • 12 дней</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1583845112203-29329902332e?w=600" alt="Кухня 6">
+                <div class="portfolio-overlay">
+                    <h3>Семейная кухня</h3>
+                    <p>ЛДСП • Тёплые тона • 14 дней</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- МАТЕРИАЛЫ -->
+<section class="materials" id="materials">
+    <div class="container">
+        <h2 class="section-title">Наши <span>материалы</span></h2>
+        <p class="section-subtitle">Используем только проверенные материалы от надёжных поставщиков</p>
+        <div class="materials-grid">
+            <div class="material-card">
+                <div class="material-icon">🪵</div>
+                <h3>Массив дерева</h3>
+                <p>Дуб, сосна, берёза — натуральная красота на века</p>
+            </div>
+            <div class="material-card">
+                <div class="material-icon">✨</div>
+                <h3>МДФ с плёнкой</h3>
+                <p>Матовые и глянцевые фасады — стильно и практично</p>
+            </div>
+            <div class="material-card">
+                <div class="material-icon">🏗️</div>
+                <h3>ЛДСП Egger</h3>
+                <p>Немецкое качество, богатая палитра цветов и текстур</p>
+            </div>
+            <div class="material-card">
+                <div class="material-icon">💎</div>
+                <h3>Акриловые фасады</h3>
+                <p>Зеркальный блеск, лёгкость в уходе, премиум-вид</p>
+            </div>
+            <div class="material-card">
+                <div class="material-icon">⚙️</div>
+                <h3>Фурнитура Blum</h3>
+                <p>
